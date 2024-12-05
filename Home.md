@@ -8,14 +8,14 @@ EZ Resume simplifies the resume creation process, enabling users to generate pol
 
 **Brief Description:**
 
-EZ Resume is a full-stack application that uses pre-designed LaTeX templates to generate professional resumes. Users input their personal and professional details, select a resume template, and download a high-quality PDF. The app is designed to be intuitive, customizable, and efficient.
+EZ Resume is a full-stack application that uses CloudConvert to generate professional PDF resumes based on user-provided details. Users input their personal and professional details, select a resume template, and download a high-quality PDF. The app is designed to be intuitive, customizable, and efficient.
 
 **Main Features:**
 
 * Customizable templates for various job roles.
 * Intuitive forms for entering details like education, skills, and experience.
 * Real-time resume preview.
-* LaTeX-based PDF generation.
+* PDF generation using CloudConvert.
 * Seamless download and sharing options.
 * Technologies Used:
 * Frontend: FlutterFlow, Dart
@@ -34,7 +34,7 @@ The frontend is built using FlutterFlow, which allows for responsive UI design a
 
 **Backend Architecture:**
 
-The backend is powered by Firebase Firestore for structured data storage and Firebase Cloud Functions for serverless operations. These functions handle tasks such as converting user data into LaTeX code, generating PDF resumes, and sending automated emails via SendGrid.
+The backend is powered by Firebase Firestore for structured data storage and Firebase Cloud Functions for serverless operations. These functions handle tasks such as processing user data, converting it into professional PDF resumes using CloudConvert, and sending automated emails via SendGrid.
 
 ****C. UX Flow****
 
@@ -110,7 +110,7 @@ This section documents the Web APIs and Firebase Cloud Functions used in EZ Resu
 
 **API Endpoints:**
 
-POST /generateResume: Converts user data into LaTeX and generates a PDF.
+POST /generateResume: Processes user data and sends it to CloudConvert to generate a PDF resume.
 POST /sendEmail: Sends the generated resume to the user's email.
 
 **Request and Response Formats**
