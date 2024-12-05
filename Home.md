@@ -36,6 +36,7 @@ The backend is powered by Firebase Firestore for structured data storage and Fir
 This section describes the user experience flow, including the navigation and interaction within the EZ Resume app.
 
 **Wireframes:**
+
 <img width="646" alt="Screenshot 2024-12-04 at 8 07 55 PM" src="https://github.com/user-attachments/assets/38b8ccb7-2a38-46d4-afb9-1f3b5b4d1c39">
 
 **App Screen Flow:**
@@ -45,49 +46,37 @@ This section describes the user experience flow, including the navigation and in
 * Add Details Pages: Users add education, experience, skills, and certifications.
 * View/Download Page: Users preview and download resumes as PDFs.
 
-**D. Database Schema - INCOMPLETE **
+**D. Database Schema - INCOMPLETE**
 
 **Purpose:**
 This section outlines the structure of the Firestore database, describing collections, documents, and data types.
 
 **Collections and Documents:**
-**users Collection:**
-**Fields:**
-**userId (String)**
-**email (String)**
-**first_name (String)**
-**last_name (String)**
-**resume Collection:**
-**Fields:**
-**resumeId (String)**
-**userId (String)**
-**Subcollections:**
-**certs: Certification details.**
-**education: Educational background.**
-**experiences: Work experiences.**
-
-Fields and Data Types Example:
-{
-  "resumeId": "string",
-  "template_type": "string",
-  "content": {
-    "name": "string",
-    "skills": "array",
-    "experience": "array"
-  }
-}
+users Collection:
+Fields:
+userId (String)
+email (String)
+first_name (String)
+last_name (String)
+resume Collection:
+Fields:
+resumeId (String)
+userId (String)
+certs: Certification details.
+education: Educational background.
+experiences: Work experiences.
 
 **E. Metrics**
 
 **Purpose:**
 Track app performance and user engagement using the HEART framework.
 
-**Metrics Collected:**
-**Happiness: NPS and user surveys.**
-**Engagement: DAU (Daily Active Users) and session lengths.**
-**Adoption: New signups and feature usage.**
-**Retention: Resume downloads and profile updates.**
-**Task Success: Completion rates for resume generation and downloads.**
+* Metrics Collected:
+* Happiness: NPS and user surveys.
+* Engagement: DAU (Daily Active Users) and session lengths.
+* Adoption: New signups and feature usage.
+* Retention: Resume downloads and profile updates.
+* Task Success: Completion rates for resume generation and downloads.
 
 **F. API Documentation**
 
