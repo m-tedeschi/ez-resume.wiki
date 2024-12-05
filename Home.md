@@ -83,14 +83,20 @@ Fields:
 
 **Purpose:**
 
-Track app performance and user engagement using the HEART framework.
+Track app performance, user engagement, and overall satisfaction using the HEART framework to ensure the app meets user needs and achieves its goals effectively.
 
-* Metrics Collected:
-* Happiness: NPS and user surveys.
-* Engagement: DAU (Daily Active Users) and session lengths.
-* Adoption: New signups and feature usage.
-* Retention: Resume downloads and profile updates.
-* Task Success: Completion rates for resume generation and downloads.
+**Metrics Collected:**
+
+Happiness:
+* Measured using Net Promoter Score (NPS) and user surveys to assess satisfaction with the app's usability and results.
+Engagement:
+* Tracked through Daily Active Users (DAU) and session lengths to understand how frequently users interact with the app.
+Adoption:
+* Monitored by tracking new user signups and the usage of core features like resume creation and editing.
+Retention:
+* Analyzed through metrics like resume downloads, returning users, and profile updates to gauge how often users return to the app.
+Task Success:
+* Measured by the completion rates for key tasks such as generating and downloading resumes, ensuring users can achieve their intended goals without issues.
 
 **F. API Documentation**
 
