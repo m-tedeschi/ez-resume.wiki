@@ -96,12 +96,74 @@ Track app performance and user engagement using the HEART framework.
 
 **Purpose:**
 
-This section documents the Web APIs and Firebase Cloud Functions used in EZ Resume.
+This section documents the Web APIs and Firebase Cloud Functions used in EZ Resume, including endpoints, request methods, response formats, and authentication mechanisms. These APIs handle critical operations such as resume generation and email notifications.
 
 **API Endpoints:**
 
 POST /generateResume: Converts user data into LaTeX and generates a PDF.
 POST /sendEmail: Sends the generated resume to the user's email.
+
+**Request and Response Formats**
+
+POST /generateResume
+Request Example
+
+```
+{
+  "user_id": "12345",
+  "template_type": "modern",
+  "content": {
+    "name": "John Doe",
+    "experience": [
+      "Software Engineer at XYZ"
+    ],
+    "skills": [
+      "Programming",
+      "Team Leadership"
+    ],
+    "education": [
+      "B.Sc. in Computer Science"
+    ]
+  }
+}
+```
+
+Response Example
+
+```
+{
+  "status": "success",
+  "pdf_url": "https://storage.googleapis.com/bucket/resume_12345.pdf"
+}
+```
+
+POST /sendEmail
+Request Example
+
+```
+{
+  "email": "johndoe@example.com",
+  "pdf_url": "https://storage.googleapis.com/bucket/resume_12345.pdf"
+}
+```
+
+Response Example
+
+```
+{
+  "status": "email_sent",
+  "message": "Resume successfully sent to johndoe@example.com"
+}
+```
+
+Error Response Example:
+
+```
+{
+  "status": "error",
+  "message": "Unauthorized access"
+}
+```
 
 **Authentication:**
 
@@ -115,22 +177,17 @@ Firebase Authentication secures all API requests. Tokens are validated for each 
 Detail the configuration and usage of various backend services.
 
 **Authentication:**
-
 Firebase Authentication with email/password ensures secure access.
 
 **Cloud Functions:**
-
 generateResume: Converts data to PDF.
 sendEmail: Sends the PDF via email.
 
 **Database Security:**
-
 Firestore security rules restrict access based on userId.
 
 **Metrics/Analytics:**
-
 Firebase Analytics tracks DAU, resume downloads, and NPS surveys.
 
 **Remote Configuration:**
-
 Firebase Remote Config manages A/B testing and toggling features dynamically.
