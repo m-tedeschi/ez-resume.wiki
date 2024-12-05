@@ -1,6 +1,6 @@
-**EZ Resume**
+******EZ Resume******
 
-**A. Overview**
+****A. Overview****
 
 **Purpose:**
 
@@ -22,7 +22,7 @@ EZ Resume is a full-stack application that uses pre-designed LaTeX templates to 
 * Backend: Firebase Firestore, Firebase Cloud Functions
 * Third-Party Tools: SendGrid for emails
 
-**B. Architecture**
+****B. Architecture****
 
 **Purpose:**
 
@@ -36,7 +36,7 @@ The frontend is built using FlutterFlow, which allows for responsive UI design a
 
 The backend is powered by Firebase Firestore for structured data storage and Firebase Cloud Functions for serverless operations. These functions handle tasks such as converting user data into LaTeX code, generating PDF resumes, and sending automated emails via SendGrid.
 
-**C. UX Flow**
+****C. UX Flow****
 
 **Purpose:**
 
@@ -51,7 +51,7 @@ This section describes the user experience flow, including the navigation and in
 
 This diagram illustrates the user experience flow of the EZ Resume application. Users start at the **Auth Page**, where they can sign up or log in using their credentials. After authentication, they proceed to the **Onboarding Page**, where they provide additional details like their name and phone number to complete their profile. Once onboarded, users are directed to the **Homepage**, which serves as the dashboard with options to add experiences, create resumes, or view/download existing resumes. From the homepage, users can navigate to various sections to add details, such as **Education**, **Experience**, **Skills**, or **Certifications**, each with dedicated forms for structured input. After entering all necessary details, users can preview their resumes on the **View/Download Page** and download them as polished PDFs. The flow ensures a streamlined and intuitive process, guiding users step-by-step from account creation to generating a professional resume.
 
-**D. Database Schema - INCOMPLETE**
+****D. Database Schema - INCOMPLETE****
 
 **Purpose:**
 
@@ -79,7 +79,7 @@ Fields:
 * education: Educational background.
 * experiences: Work experiences.
 
-**E. Metrics**
+****E. Metrics****
 
 **Purpose:**
 
@@ -87,18 +87,22 @@ Track app performance, user engagement, and overall satisfaction using the HEART
 
 **Metrics Collected:**
 
-Happiness:
+**Happiness:**
 * Measured using Net Promoter Score (NPS) and user surveys to assess satisfaction with the app's usability and results.
-Engagement:
+
+**Engagement:**
 * Tracked through Daily Active Users (DAU) and session lengths to understand how frequently users interact with the app.
-Adoption:
+
+**Adoption:**
 * Monitored by tracking new user signups and the usage of core features like resume creation and editing.
-Retention:
+
+**Retention:**
 * Analyzed through metrics like resume downloads, returning users, and profile updates to gauge how often users return to the app.
-Task Success:
+
+**Task Success:**
 * Measured by the completion rates for key tasks such as generating and downloading resumes, ensuring users can achieve their intended goals without issues.
 
-**F. API Documentation**
+****F. API Documentation****
 
 **Purpose:**
 
@@ -176,7 +180,7 @@ Error Response Example:
 Firebase Authentication secures all API requests. Tokens are validated for each request.
 
 
-**G. Backend Services**
+****G. Backend Services****
 
 **Purpose:**
 
