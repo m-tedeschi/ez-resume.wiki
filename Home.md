@@ -52,19 +52,26 @@ This section describes the user experience flow, including the navigation and in
 This section outlines the structure of the Firestore database, describing collections, documents, and data types.
 
 **Collections and Documents:**
+
 users Collection:
+
 Fields:
-userId (String)
-email (String)
-first_name (String)
-last_name (String)
+
+* userId (String)
+* email (String)
+* first_name (String)
+* last_name (String)
+
 resume Collection:
+
 Fields:
-resumeId (String)
-userId (String)
-certs: Certification details.
-education: Educational background.
-experiences: Work experiences.
+
+* resumeId (String)
+* userId (String)
+
+* certs: Certification details.
+* education: Educational background.
+* experiences: Work experiences.
 
 **E. Metrics**
 
