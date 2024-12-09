@@ -22,7 +22,7 @@ EZ Resume is a full-stack application that uses CloudConvert to generate profess
 * Backend: Firebase Firestore, Firebase Cloud Functions
 * Third-Party Tools: SendGrid for emails
 
-****B. Architecture****
+# B. Architecture
 
 **Purpose:**
 
