@@ -198,6 +198,8 @@ Track app performance, user engagement, and overall satisfaction using the HEART
 **Task Success:**
 * Measured by the completion rates for key tasks such as generating and downloading resumes, ensuring users can achieve their intended goals without issues.
 
+**Link to METRICS.md:** [click here](https://github.com/m-tedeschi/ez-resume/blob/main/docs/test/METRICS.md)
+
 # F. API Documentation and Core Functionality
 
 **Purpose:**
