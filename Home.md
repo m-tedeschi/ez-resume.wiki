@@ -4,23 +4,21 @@
 
 **Purpose:**
 
-EZ Resume simplifies the resume creation process, enabling users to generate polished and professional resumes tailored to specific job roles. The app’s goal is to save time, improve the job application experience, and help users impress potential employers.
+EZ Resume simplifies the resume creation process, enabling users to generate polished and professional resumes tailored to specific experiences and professional goals. The app’s goal is to save time, improve the job application experience, and help users impress potential employers.
 
 **Brief Description:**
 
-EZ Resume is a full-stack application that uses CloudConvert to generate professional PDF resumes based on user-provided details. Users input their personal and professional details, select a resume template, and download a high-quality PDF. The app is designed to be intuitive, customizable, and efficient.
+EZ Resume is a full-stack application that uses FlutterFlow and CloudConvert to generate professional PDF resumes based on user-provided details. Users input their personal and professional details, press the generate button, and download a high-quality PDF utilizing a modified version of [Jake's Resume Template](https://github.com/jakegut/resume). The app is designed to be intuitive, easy-to-use, and efficient.
 
 **Main Features:**
 
-* Customizable templates for various job roles.
-* Intuitive forms for entering details like education, skills, and experience.
-* Real-time resume preview.
-* PDF generation using CloudConvert.
-* Seamless download and sharing options.
+* Intuitive forms for entering details like education, skills, and experience
+* Resume preview before download
+* PDF generation using CloudConvert
+* Seamless download to whatever device the user is using (Android, Desktop)
 * Technologies Used:
 * Frontend: FlutterFlow, Dart
-* Backend: Firebase Firestore, Firebase Cloud Functions
-* Third-Party Tools: SendGrid for emails
+* Backend: Firebase Firestore, Firebase Cloud Functions, Node.js, CloudConvert API
 
 # B. Architecture
 
@@ -30,11 +28,11 @@ This section details the structure and components of EZ Resume, focusing on how 
 
 **Frontend Architecture:**
 
-The frontend is built using FlutterFlow, which allows for responsive UI design and seamless navigation. Dart is used as the primary language to create dynamic widgets and handle state management.
+The frontend is built using FlutterFlow, which allows for responsive UI design and seamless navigation. Dart is used as the primary language to create dynamic widgets and handle state management. When users click on the "Generate" button, FlutterFlow Custom Actions will grab the user's data from Firestore and pass it to the backend for parsing and resume building.
 
 **Backend Architecture:**
 
-The backend is powered by Firebase Firestore for structured data storage and Firebase Cloud Functions for serverless operations. These functions handle tasks such as processing user data, converting it into professional PDF resumes using CloudConvert, and sending automated emails via SendGrid.
+The backend is powered by Firebase Firestore for structured data storage and Firebase Cloud Functions for resume generation and compilation. These functions handle tasks such as processing user data, parsing the data from an encoded JSON string into a usable JSON object. From there, a Node.js script is able to write the LaTeX document containing the resume in Jake's Resume Template. The script then takes the `.tex` document and sends it to CloudConvert for conversion to PDF format and stores it on the Firebase Storage.
 
 # C. UX Flow
 
@@ -49,7 +47,7 @@ This section describes the user experience flow, including the navigation and in
 
 **App Screen Flow:**
 
-This diagram illustrates the user experience flow of the EZ Resume application. Users start at the **Auth Page**, where they can sign up or log in using their credentials. After authentication, they proceed to the **Onboarding Page**, where they provide additional details like their name and phone number to complete their profile. Once onboarded, users are directed to the **Homepage**, which serves as the dashboard with options to add experiences, create resumes, or view/download existing resumes. From the homepage, users can navigate to various sections to add details, such as **Education**, **Experience**, **Skills**, or **Certifications**, each with dedicated forms for structured input. After entering all necessary details, users can preview their resumes on the **View/Download Page** and download them as polished PDFs. The flow ensures a streamlined and intuitive process, guiding users step-by-step from account creation to generating a professional resume.
+This diagram illustrates the user experience flow of the EZ Resume application. Users start at the **Auth Page**, where they can sign up or log in using their credentials. After authentication, they proceed to the **Onboarding Page**, where they provide additional details like their name and phone number to complete their profile. After that is another onboarding page to gather their location and ZIP code. Once onboarded, users are directed to the **Menu**, which serves as the dashboard with options to enter their details or generate their resume.. From the homepage, users can navigate to various sections to add details, such as **Education**, **Experience**, or **Skills*. each with dedicated forms for structured input. After entering all necessary details, users can preview their resumes on After filling out at least one entry for each of the 3 categories, the homepage will display a **View/Download button** and allow them to generate the resume. After generation completes, they are redirected to a **Preview/Download page**, where a PDF view pane displays the newly-generated resume. The user can then click on the **Download** button to open the PDF and save it to their device. The flow ensures a streamlined and intuitive process, guiding users step-by-step from account creation to generating a professional resume.
 
 # D. Database Schema - INCOMPLETE
 
@@ -61,23 +59,45 @@ This section outlines the structure of the Firestore database, describing collec
 
 users Collection:
 
-Fields:
+User Document Fields:
 
-* userId (String)
+* created_time (LongDate)
 * email (String)
 * first_name (String)
 * last_name (String)
+* phone_number (String)
+* state (String)
+* town (String)
+* uid (String)
+* zip_code (String)
+* experiencesData (List<String>)
+* educationData (List<String>)
+* skillsData (List<String>)
 
-resume Collection:
+resExperiences Collection:
 
-Fields:
+Experience Document Fields:
 
-* resumeId (String)
-* userId (String)
+* companyName (String)
+* employmentType (String)
+* roleTitle (String)
+* startDate (String)
+* endDate (String)
+* bulletPoints (List<String>)
 
-* certs: Certification details.
-* education: Educational background.
-* experiences: Work experiences.
+resEducation Collection:
+
+Education Document Fields:
+* school (String)
+* start (String)
+* end (String)
+* degree (String)
+* location (String)
+
+resSkills Collection:
+
+Skill Document Fields:
+* skills (List<String>)
 
 # E. Metrics
 
@@ -102,67 +122,47 @@ Track app performance, user engagement, and overall satisfaction using the HEART
 **Task Success:**
 * Measured by the completion rates for key tasks such as generating and downloading resumes, ensuring users can achieve their intended goals without issues.
 
-# F. API Documentation
+# F. API Documentation and Core Functionality
 
 **Purpose:**
 
 This section documents the Web APIs and Firebase Cloud Functions used in EZ Resume, including endpoints, request methods, response formats, and authentication mechanisms. These APIs handle critical operations such as resume generation and email notifications.
 
+** Frontend Communication with Backend **
+
+In order to facilitate the passing of database data to the server-side generation script, we first must read the data from the database. This is done using a chain of FlutterFlow Custom Actions. The current chain of actions consists of the following, bound to the "Generate" button on the Homepage:
+* customActionFetchSkills: receives a `List<String>` of the Authenticated User's `skillsData` field from their User Doc, referencing the Skill documents they've added. Returns `skillsJSON` as an Action Output Variable containing the JSON-encoded skills data.
+* customActionFetchExperiences: receives a `List<String>` of the Authenticated User's `experiencesData` field from their User Doc, which references the Experience documents they've added. Returns `expJSON` as an Action Output Variable containing the JSON-encoded experiences data.
+* customActionFetchEducation: receives a `List<String>` of the Authenticated User's `educationData` field from their User Doc, referencing the Education documents they've added. Returns `educationJSON` which is an Action Output Variable containing their JSON-encoded education data.
+
+After these 3 read operations are completed and we have the user's encoded JSON variables, we pass them to a 4th Custom Action:
+* createResumeFile: receives a `String` fName, which is the Authenticated User's User Id, along with the 3 Action Output Variables defined above: `skillsJSON`, `expJSON`, and `educationJSON`. This action also encodes the Authenticated User's User Doc into a JSON string. After completing this step, we are ready to talk to the backend and pass the encoded data. The Firebase Cloud Function API call is then defined in the next section. After this API call is completed, we navigate to the **Preview / Download page**.
+
 **API Endpoints:**
 
-POST /generateResume: Processes user data and sends it to CloudConvert to generate a PDF resume.
-POST /sendEmail: Sends the generated resume to the user's email.
+POST /buildResumeTex: Processes user data into the correct LaTeX format for Jake's Template. Then sends the generated `.tex` file to CloudConvert for conversion.
 
 **Request and Response Formats**
 
-POST /generateResume
-Request Example
+POST /buildResumeTex
+Request Example (where all of the values are JSON-encoded strings derived from the Action Output Variables defined above!)
 
 ```
-{
-  "user_id": "12345",
-  "template_type": "modern",
-  "content": {
-    "name": "John Doe",
-    "experience": [
-      "Software Engineer at XYZ"
-    ],
-    "skills": [
-      "Programming",
-      "Team Leadership"
-    ],
-    "education": [
-      "B.Sc. in Computer Science"
-    ]
+body: {
+    'content': userDataJSON,
+    'skillsDataJSON': skillsDataJSON,
+    'expDataJSON': expDataJSON,
+    'eduDataJSON': eduDataJSON
   }
 }
 ```
 
-Response Example
+Successful Response Example:
 
 ```
 {
-  "status": "success",
-  "pdf_url": "https://storage.googleapis.com/bucket/resume_12345.pdf"
-}
-```
-
-POST /sendEmail
-Request Example
-
-```
-{
-  "email": "johndoe@example.com",
-  "pdf_url": "https://storage.googleapis.com/bucket/resume_12345.pdf"
-}
-```
-
-Response Example
-
-```
-{
-  "status": "email_sent",
-  "message": "Resume successfully sent to johndoe@example.com"
+    'statusCode': 200,
+    'body': "LaTeX file and PDF successfully created for ${fName}"
 }
 ```
 
@@ -170,7 +170,7 @@ Error Response Example:
 
 ```
 {
-  "status": "error",
+  "statusCode": 500,
   "message": "Unauthorized access"
 }
 ```
@@ -190,8 +190,7 @@ Detail the configuration and usage of various backend services.
 Firebase Authentication with email/password ensures secure access.
 
 **Cloud Functions:**
-generateResume: Converts data to PDF.
-sendEmail: Sends the PDF via email.
+buildResumeTex: receives the user's JSON-encoded strings from the API call. Parses the strings into usable JSON objects, and then recursively sanitizes each JSON object's string values for safe LaTeX usage. Calls `initializeResume()`, `writeResumeHeader()`, `writeResumeSkills()`, `writeResumeExperiences()`, and `endResume()` with appropriate JSON objects and the user's unique ID in order to generate LaTeX-formatted multi-line strings. Then, the formatted strings are concatenated together, and written to a `[user_id].tex` file in the `ready-to-convert` folder on our Firebase Storage. After that, the `.tex` file is placed in a request to CloudConvert for conversion to `.pdf`. The job is waited to be completed, and the resulting PDF is saved to the `ready-to-convert` bucket as `[user_id].pdf`. The Cloud Function then returns a status 200 for success, or status 500 for error along with the error message.
 
 **Database Security:**
 Firestore security rules restrict access based on userId.
