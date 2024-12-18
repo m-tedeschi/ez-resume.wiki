@@ -255,6 +255,7 @@ Error Response Example:
 
 **Authentication:**
 
+**NOTE:** For access to the CloudConvert API token please contact [Michael Tedeschi](mailto://mtedeschi@uri.edu). For security purposes this has been left out of the repo!
 Firebase Authentication secures all API requests. Tokens are validated for each request.
 
 
