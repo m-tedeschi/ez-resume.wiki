@@ -16,7 +16,8 @@ EZ Resume is a full-stack application that uses FlutterFlow and CloudConvert to 
 * Resume preview before download
 * PDF generation using CloudConvert
 * Seamless download to whatever device the user is using (Android, Desktop)
-* Technologies Used:
+
+**Technologies Used:**
 * Frontend: FlutterFlow, Dart
 * Backend: Firebase Firestore, Firebase Cloud Functions, Node.js, CloudConvert API
 
