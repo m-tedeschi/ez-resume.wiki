@@ -57,7 +57,7 @@ This section describes the user experience flow, including the navigation and in
 
 This diagram illustrates the user experience flow of the EZ Resume application. Users start at the **Auth Page**, where they can sign up or log in using their credentials. After authentication, they proceed to the **Onboarding Page**, where they provide additional details like their name and phone number to complete their profile. After that is another onboarding page to gather their location and ZIP code. Once onboarded, users are directed to the **Menu**, which serves as the dashboard with options to enter their details or generate their resume.. From the homepage, users can navigate to various sections to add details, such as **Education**, **Experience**, or **Skills*. each with dedicated forms for structured input. After entering all necessary details, users can preview their resumes on After filling out at least one entry for each of the 3 categories, the homepage will display a **View/Download button** and allow them to generate the resume. After generation completes, they are redirected to a **Preview/Download page**, where a PDF view pane displays the newly-generated resume. The user can then click on the **Download** button to open the PDF and save it to their device. The flow ensures a streamlined and intuitive process, guiding users step-by-step from account creation to generating a professional resume.
 
-# D. Database Schema - INCOMPLETE
+# D. Database Schema
 
 **Purpose:**
 
