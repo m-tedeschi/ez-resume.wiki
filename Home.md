@@ -50,7 +50,7 @@ This section describes the user experience flow, including the navigation and in
 
 **Wireframes:**
 
-<img width="646" alt="Screenshot 2024-12-04 at 8 07 55 PM" src="https://github.com/user-attachments/assets/38b8ccb7-2a38-46d4-afb9-1f3b5b4d1c39">
+<img width="646" alt="Screenshot 2024-12-04 at 8 07 55 PM" src="https://github.com/m-tedeschi/ez-resume/blob/2cb476c83c1931355946516ffc4cee43bfa6c686/docs/images/wireframe-architecture.png">
 
 
 **App Screen Flow:**
