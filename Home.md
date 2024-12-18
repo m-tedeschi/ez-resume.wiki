@@ -263,13 +263,35 @@ Firebase Authentication secures all API requests. Tokens are validated for each 
 
 **Purpose:**
 
-Detail the configuration and usage of various backend services.
+This section details the configuration and usage of various backend services.
 
 **Authentication:**
-Firebase Authentication with email/password ensures secure access.
+Firebase Authentication with email/password ensures secure access. For CloudConvert API key, please [contact Mike](mailto://mtedeschi@uri.edu).
 
 **Cloud Functions:**
 buildResumeTex: receives the user's JSON-encoded strings from the API call. Parses the strings into usable JSON objects, and then recursively sanitizes each JSON object's string values for safe LaTeX usage. Calls `initializeResume()`, `writeResumeHeader()`, `writeResumeSkills()`, `writeResumeExperiences()`, and `endResume()` with appropriate JSON objects and the user's unique ID in order to generate LaTeX-formatted multi-line strings. Then, the formatted strings are concatenated together, and written to a `[user_id].tex` file in the `ready-to-convert` folder on our Firebase Storage. After that, the `.tex` file is placed in a request to CloudConvert for conversion to `.pdf`. The job is waited to be completed, and the resulting PDF is saved to the `ready-to-convert` bucket as `[user_id].pdf`. The Cloud Function then returns a status 200 for success, or status 500 for error along with the error message.
+
+**CloudConvert API:**
+CloudConvert is a 3rd party cloud service that performs file conversions. We set up an account with them and loading it with 1,500 conversion credits for this app to start out with. On the [backend script that receives the user data JSON](https://github.com/m-tedeschi/ez-resume/blob/main/docs/backend/functions/index.js) and builds the `.tex` file, you can see in the `buildResumeTex()` function that it sends a request to the CloudConvert API. Below, please find the structure that should be followed to create a CloudConvert job and import, convert, and export a file. For more information please refer to the [CloudConvert API documentation](https://cloudconvert.com/api/v2#overview) or read through the script linked above:
+```
+const job = await cloudconvertApi.jobs.create({
+        tasks: {
+          'import-my-file': {
+            operation: 'import/upload'
+          },
+          'convert-my-file': {
+            operation: 'convert',
+            input: 'import-my-file',
+            input_format: 'tex',
+            output_format: 'pdf'
+          },
+          'export-my-file': {
+            operation: 'export/url',
+            input: 'convert-my-file'
+          }
+        }
+      });
+```
 
 **Database Security:**
 Firestore security rules restrict access based on userId.
