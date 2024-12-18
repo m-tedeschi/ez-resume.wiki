@@ -2,6 +2,8 @@
 
 # A. Overview
 
+**Project Name:** EZ Resume
+
 **Purpose:**
 
 EZ Resume simplifies the resume creation process, enabling users to generate polished and professional resumes tailored to specific experiences and professional goals. The app’s goal is to save time, improve the job application experience, and help users impress potential employers.
