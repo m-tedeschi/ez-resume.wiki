@@ -61,18 +61,21 @@ users Collection:
 
 User Document Fields:
 
-* created_time (LongDate)
-* email (String)
-* first_name (String)
-* last_name (String)
-* phone_number (String)
-* state (String)
-* town (String)
-* uid (String)
-* zip_code (String)
-* experiencesData (List<String>)
-* educationData (List<String>)
-* skillsData (List<String>)
+* created_time (DateTime): the time of user creation
+* email (String): email address used at time of creation
+* first_name (String): user's first name
+* last_name (String): user's last name
+* phone_number (String): user's phone number
+* state (String): user's state of residence
+* town (String): user's town
+* uid (String): user's unique ID
+* zip_code (String): user's zip code
+* experiencesData (List<String>): list of reference names to documents in the resExperiences collection
+* educationData (List<String>): list of reference names to documents in the resEducation collection
+* skillsData (List<String>): list of reference names to documents in the resSkills collection
+* initializedEdu (Boolean): a flag for when the user has inputted at least 1 Education document
+* initializedExp (Boolean): a flag for when the user has inputted at least 1 Experience document
+* intializedSkills (Boolean): a flag for when the user has inputted at lest 1 Skills document. When all 3 flags are active, the "Generate Resume" button will become available on their Homepage
 
 resExperiences Collection:
 
