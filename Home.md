@@ -89,26 +89,26 @@ resExperiences Collection:
 
 Experience Document Fields:
 
-* companyName (String)
-* employmentType (String)
-* roleTitle (String)
-* startDate (String)
-* endDate (String)
-* bulletPoints (List<String>)
+* companyName (String): name of the company / experience a user worked at
+* employmentType (String): the type of employment (per diem, part time, full time) the user had
+* roleTitle (String): their title/role at the company or experience
+* startDate (String): the start date of their experience
+* endDate (String): the end date of their experience (they can write "Present" if still active)
+* bulletPoints (List<String>): list of bullet points to include with the experience
 
 resEducation Collection:
 
 Education Document Fields:
-* school (String)
-* start (String)
-* end (String)
-* degree (String)
-* location (String)
+* school (String): name of the school
+* start (String): start date at the school
+* end (String): end date at the school (they can write "Present" if still active)
+* degree (String): degree pursued at the school
+* location (String): location of the school
 
 resSkills Collection:
 
 Skill Document Fields:
-* skills (List<String>)
+* skills (List<String>): list of skills the user inputted
 
 # E. Metrics
 
