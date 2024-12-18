@@ -115,6 +115,66 @@ resSkills Collection:
 Skill Document Fields:
 * skills (List<String>): list of skills the user inputted
 
+
+Example User Data JSON Schema:
+```
+{
+    'created_time': <DateTime>,
+    'email': 'email@address.com',
+    'first_name': 'John',
+    'last_name':'Smith',
+    'phone_number':'(123) 456-7890',
+    'state': 'RI',
+    'town': 'Kingston',
+    'uid': '9823yf9n4hcf23m94',
+    'zip_code': '02816',
+    'experiencesData':['docId','docId','docId'],
+    'educationData':['docId','docId','docId'],
+    'skillsData':['docId','docId','docId'],
+    'initializedEdu': true,
+    'initializedExp': true,
+    'initializedSkills': true
+};
+```
+
+Example Skills Data JSON Schema:
+```
+{
+    'skills': [
+        'C++',
+        'Programming',
+        'Debugging'
+    ]
+};
+```
+
+Example Experiences Data JSON Schema:
+```
+{
+    'companyName': '305Soft',
+    'employmentType': 'Full Time',
+    'roleTitle': 'Software Engineer',
+    'startDate': 'September 2024',
+    'endDate': 'December 2024',
+    'bulletPoints': [
+        'Wrote lots of code',
+        'Debugged applications',
+        'Node.js developer'
+    ]
+};
+```
+
+Example Education Data JSON Schema:
+```
+{
+    'school': 'University of Rhode Island',
+    'start': 'January 2021',
+    'end': 'December 2024',
+    'degree': 'BS Computer Science',
+    'location': 'Kingston, RI'
+};
+```
+
 # E. Metrics
 
 **Purpose:**
