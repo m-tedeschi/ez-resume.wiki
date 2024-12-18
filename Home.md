@@ -206,7 +206,7 @@ Track app performance, user engagement, and overall satisfaction using the HEART
 
 This section documents the Web APIs and Firebase Cloud Functions used in EZ Resume, including endpoints, request methods, response formats, and authentication mechanisms. These APIs handle critical operations such as resume generation and email notifications.
 
-** Frontend Communication with Backend **
+**Frontend Communication with Backend**
 
 In order to facilitate the passing of database data to the server-side generation script, we first must read the data from the database. This is done using a chain of FlutterFlow Custom Actions. The current chain of actions consists of the following, bound to the "Generate" button on the Homepage:
 * customActionFetchSkills: receives a `List<String>` of the Authenticated User's `skillsData` field from their User Doc, referencing the Skill documents they've added. Returns `skillsJSON` as an Action Output Variable containing the JSON-encoded skills data.
